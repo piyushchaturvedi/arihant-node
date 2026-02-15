@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CRM Leads - Arihant</title>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/admin/dashboard.css">
+    <style>
+        .btn-primary{background:#2196F3;color:white;padding:10px 20px;border-radius:6px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;border:none;cursor:pointer;}
+        .table-container{background:white;border-radius:8px;padding:20px;margin-top:20px;}
+        table{width:100%;border-collapse:collapse;}
+        th{padding:12px;text-align:left;border-bottom:2px solid #ddd;background:#f5f5f5;}
+        td{padding:12px;border-bottom:1px solid #eee;}
+        .badge{padding:4px 12px;border-radius:12px;font-size:12px;}
+        .badge-new{background:#e3f2fd;color:#1976d2;}
+        .badge-contacted{background:#fff3e0;color:#f57c00;}
+        .btn-delete{background:#f44336;color:white;padding:6px 12px;border:none;border-radius:4px;cursor:pointer;}
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <a href="/admin/dashboard"><img src="/images/IMG_1546.PNG" alt="Logo" class="sidebar-logo"></a>
+        <a href="/admin/dashboard" class="menu-item"><i class="fas fa-th-large"></i></a>
+        <a href="/admin/leads-list" class="menu-item active"><i class="fas fa-users-cog"></i></a>
+        <div class="menu-bottom"><a href="/admin/logout" class="menu-item"><i class="fas fa-sign-out-alt"></i></a></div>
+    </aside>
+    <main class="main-content">
+        <h1>CRM System - Leads & Enquiries</h1>
+        <% if(success){%><div style="padding:12px;background:#d4edda;color:#155724;border-radius:6px;margin:20px 0;"><%= success %></div><%}%>
+        <button onclick="document.getElementById('addForm').style.display='block'" class="btn-primary"><i class="fas fa-plus"></i> Add Lead</button>
+        
+        <div id="addForm" style="display:none;background:white;padding:20px;border-radius:8px;margin:20px 0;">
+            <h3>Add New Lead</h3>
+            <form action="/admin/leads/add" method="POST">
+                <input type="text" name="name" placeholder="Name" required style="width:100%;padding:10px;margin:10px 0;border:1px solid #ddd;border-radius:4px;">
+                <input type="email" name="email" placeholder="Email" required style="width:100%;padding:10px;margin:10px 0;border:1px solid #ddd;border-radius:4px;">
+                <input type="tel" name="phone" placeholder="Phone" required style="width:100%;padding:10px;margin:10px 0;border:1px solid #ddd;border-radius:4px;">
+                <input type="text" name="company" placeholder="Company (Optional)" style="width:100%;padding:10px;margin:10px 0;border:1px solid #ddd;border-radius:4px;">
+                <select name="source" style="width:100%;padding:10px;margin:10px 0;border:1px solid #ddd;border-radius:4px;">
+                    <option value="website">Website</option>
+                    <option value="referral">Referral</option>
+                    <option value="social_media">Social Media</option>
+                </select>
+                <textarea name="notes" placeholder="Notes" style="width:100%;padding:10px;margin:10px 0;border:1px solid #ddd;border-radius:4px;" rows="3"></textarea>
+                <button type="submit" class="btn-primary">Save Lead</button>
+                <button type="button" onclick="document.getElementById('addForm').style.display='none'" style="background:#999;color:white;padding:10px 20px;border:none;border-radius:6px;margin-left:10px;cursor:pointer;">Cancel</button>
+            </form>
+        </div>
+        
+        <div class="table-container">
+            <table>
+                <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Source</th><th>Status</th><th>Actions</th></tr></thead>
+                <tbody>
+                    <% leads.forEach(l=>{%>
+                    <tr>
+                        <td><strong><%=l.name%></strong></td>
+                        <td><%=l.email%></td>
+                        <td><%=l.phone%></td>
+                        <td><%=l.source%></td>
+                        <td><span class="badge badge-<%=l.status%>"><%=l.status%></span></td>
+                        <td>
+                            <form action="/admin/leads/delete/<%=l._id%>" method="POST" style="display:inline;" onsubmit="return confirm('Delete?');">
+                                <button type="submit" class="btn-delete"><i class="fas fa-trash"></i></button>
+                            </form>
+                        </td>
+                    </tr>
+                    <%});%>
+                </tbody>
+            </table>
+        </div>
+    </main>
+</body>
+</html>

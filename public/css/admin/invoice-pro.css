@@ -1,0 +1,81 @@
+:root {
+    --gold: #b8952c;
+    --dark: #1a1a1a;
+    --border: #e0e0e0;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body { background: #555; font-family: 'Inter', sans-serif; padding: 30px; display: flex; justify-content: center; }
+
+.invoice-container {
+    width: 210mm; min-height: 297mm; background: #fff; position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3); padding-bottom: 40px; /* Space for footer */
+}
+
+.brand-strip { height: 8px; background: var(--gold); width: 100%; }
+
+header { padding: 40px 50px 20px; display: flex; justify-content: space-between; }
+.logo { width: 60px; height: 60px; }
+.company-name { font-family: 'Playfair Display', serif; font-size: 24px; color: var(--dark); }
+.company-tagline { font-size: 12px; color: #777; letter-spacing: 2px; text-transform: uppercase; }
+
+.invoice-details { text-align: right; }
+.doc-type { font-size: 36px; color: #ddd; margin-bottom: 10px; }
+.detail-row { font-size: 13px; margin-bottom: 5px; color: #555; }
+.detail-row.highlight .value { color: var(--gold); font-weight: 700; }
+
+.divider { border: 0; border-top: 1px solid var(--border); margin: 0 50px; }
+
+.address-section { padding: 30px 50px; display: flex; justify-content: space-between; }
+.box-title { font-size: 11px; text-transform: uppercase; color: #999; margin-bottom: 8px; font-weight: 700; }
+.box p { font-size: 13px; color: #444; margin-bottom: 2px; }
+
+.items-section { padding: 0 50px; margin-bottom: 20px; }
+table { width: 100%; border-collapse: collapse; }
+thead th { text-align: left; font-size: 11px; text-transform: uppercase; color: #fff; background: var(--dark); padding: 10px 15px; }
+tbody td { padding: 12px 15px; border-bottom: 1px solid var(--border); font-size: 13px; }
+.text-right { text-align: right; }
+.text-center { text-align: center; }
+
+/* Summary Area */
+.summary-section { padding: 0 50px; display: flex; justify-content: space-between; margin-bottom: 20px; }
+.left-col { width: 50%; }
+.right-col { width: 40%; text-align: right; }
+
+.bank-info { background: #fdfaf2; padding: 15px; border-radius: 6px; border-left: 3px solid var(--gold); }
+.bank-info h4 { font-size: 13px; font-weight: 700; margin-bottom: 5px; }
+.bank-info p { font-size: 12px; color: #555; margin-bottom: 2px; }
+
+.total-row { font-size: 18px; font-weight: 800; color: #000; border-top: 2px solid var(--dark); padding-top: 10px; margin-top: 10px; }
+.signature-box { margin-top: 30px; }
+.signature-box p { font-size: 12px; font-weight: 600; border-top: 1px solid #ccc; display: inline-block; padding-top: 5px; min-width: 150px; text-align: center; }
+
+/* --- NEW TERMS SECTION (Full Width) --- */
+.terms-full-width {
+    padding: 20px 50px;
+    background: #fafafa;
+    border-top: 2px solid var(--gold);
+    margin-top: 10px;
+}
+
+.terms-header { font-size: 14px; font-weight: 700; text-decoration: underline; margin-bottom: 10px; color: #000; }
+
+.term-block { margin-bottom: 10px; }
+.term-block strong { font-size: 12px; display: block; margin-bottom: 2px; color: #333; }
+.term-block p, .term-block li { font-size: 11px; color: #555; line-height: 1.4; }
+.term-block ul { padding-left: 20px; margin-top: 2px; }
+
+.term-block.highlight-why strong { color: var(--gold); } /* Gold color for 'Why Choose Us' */
+
+/* Footer */
+footer { position: absolute; bottom: 0; left: 0; width: 100%; text-align: center; padding: 15px; background: #1a1a1a; color: #888; font-size: 10px; }
+
+.action-bar { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); }
+.action-bar button { background: #1a1a1a; color: #fff; border: none; padding: 12px 25px; border-radius: 30px; cursor: pointer; }
+
+@media print {
+    body { background: none; padding: 0; }
+    .invoice-container { box-shadow: none; width: 100%; }
+    .action-bar { display: none; }
+}

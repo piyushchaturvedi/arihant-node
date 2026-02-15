@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arihant Admin Panel</title>
+    <link rel="icon" type="image/png" href="/images/IMG_1546.PNG">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/admin/dashboard.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <a href="/admin/dashboard">
+            <img src="/images/IMG_1546.PNG" alt="Logo" class="sidebar-logo">
+        </a>
+        <a href="/admin/dashboard" class="menu-item active" title="Dashboard"><i class="fas fa-th-large"></i></a>
+        <a href="/admin/notifications" class="menu-item" title="Notifications">
+            <i class="fas fa-bell"></i>
+            <% if (stats.newContacts > 0) { %>
+            <span class="badge"><%= stats.newContacts %></span>
+            <% } %>
+        </a>
+        <a href="/admin/users" class="menu-item" title="Users"><i class="fas fa-user-friends"></i></a>
+        <div class="menu-bottom">
+            <a href="/admin/settings" class="menu-item" title="Settings"><i class="fas fa-cog"></i></a>
+            <a href="/admin/logout" class="menu-item" title="Logout"><i class="fas fa-sign-out-alt"></i></a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        
+        <div class="header-section">
+            <h1>Arihant Control Center</h1>
+            <p>Welcome back, <%= user.name %>! Manage Business Operations & Website Content.</p>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div class="stats-row" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 30px;">
+            <div class="stat-card" style="background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                <div style="display: flex; align-items: center; justify-content: space-between;">
+                    <div>
+                        <p style="color: #888; font-size: 14px; margin: 0;">Total Users</p>
+                        <h2 style="margin: 5px 0; color: #333;"><%= stats.totalUsers || 0 %></h2>
+                    </div>
+                    <i class="fas fa-users" style="font-size: 32px; color: #4CAF50;"></i>
+                </div>
+            </div>
+            
+            <div class="stat-card" style="background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                <div style="display: flex; align-items: center; justify-content: space-between;">
+                    <div>
+                        <p style="color: #888; font-size: 14px; margin: 0;">Products</p>
+                        <h2 style="margin: 5px 0; color: #333;"><%= stats.totalProducts || 0 %></h2>
+                    </div>
+                    <i class="fas fa-box" style="font-size: 32px; color: #2196F3;"></i>
+                </div>
+            </div>
+            
+            <div class="stat-card" style="background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                <div style="display: flex; align-items: center; justify-content: space-between;">
+                    <div>
+                        <p style="color: #888; font-size: 14px; margin: 0;">Active Leads</p>
+                        <h2 style="margin: 5px 0; color: #333;"><%= stats.totalLeads || 0 %></h2>
+                    </div>
+                    <i class="fas fa-chart-line" style="font-size: 32px; color: #FF9800;"></i>
+                </div>
+            </div>
+            
+            <div class="stat-card" style="background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                <div style="display: flex; align-items: center; justify-content: space-between;">
+                    <div>
+                        <p style="color: #888; font-size: 14px; margin: 0;">New Contacts</p>
+                        <h2 style="margin: 5px 0; color: #333;"><%= stats.newContacts || 0 %></h2>
+                    </div>
+                    <i class="fas fa-envelope" style="font-size: 32px; color: #9C27B0;"></i>
+                </div>
+            </div>
+            
+            <div class="stat-card" style="background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                <div style="display: flex; align-items: center; justify-content: space-between;">
+                    <div>
+                        <p style="color: #888; font-size: 14px; margin: 0;">Total Expenses</p>
+                        <h2 style="margin: 5px 0; color: #333;">₹<%= (stats.totalExpenses || 0).toLocaleString() %></h2>
+                    </div>
+                    <i class="fas fa-rupee-sign" style="font-size: 32px; color: #F44336;"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid-container">
+            
+            <a href="/admin/leads-list" class="module-card">
+                <div class="card-content">
+                    <div class="icon-box" style="background: #e3f2fd; color: #1976d2;">
+                        <i class="fas fa-users-cog"></i>
+                    </div>
+                    <div class="text-content">
+                        <span class="card-title">CRM System</span>
+                        <span class="card-desc">Leads & Enquiries</span>
+                    </div>
+                </div>
+                <i class="fas fa-chevron-right arrow"></i>
+            </a>
+
+            <a href="/admin/projects" class="module-card">
+                <div class="card-content">
+                    <div class="icon-box" style="background: #e8f5e9; color: #2e7d32;">
+                        <i class="fas fa-hammer"></i>
+                    </div>
+                    <div class="text-content">
+                        <span class="card-title">Live Projects</span>
+                        <span class="card-desc">Manufacturing Status</span>
+                    </div>
+                </div>
+                <i class="fas fa-chevron-right arrow"></i>
+            </a>
+
+            <a href="/admin/invoices" class="module-card">
+                <div class="card-content">
+                    <div class="icon-box" style="background: #ffebee; color: #c62828;">
+                        <i class="fas fa-file-invoice-dollar"></i>
+                    </div>
+                    <div class="text-content">
+                        <span class="card-title">Accounts Dept.</span>
+                        <span class="card-desc">Billing, GST & Salary</span>
+                    </div>
+                </div>
+                <i class="fas fa-chevron-right arrow"></i>
+            </a>
+
+            <a href="/admin/products" class="module-card">
+                <div class="card-content">
+                    <div class="icon-box" style="background: #fff3e0; color: #e65100;">
+                        <i class="fas fa-store"></i>
+                    </div>
+                    <div class="text-content">
+                        <span class="card-title">Arihant World</span>
+                        <span class="card-desc">Digital Showroom & Designs</span>
+                    </div>
+                </div>
+                <i class="fas fa-chevron-right arrow"></i>
+            </a>
+
+            <a href="/admin/products" class="module-card">
+                <div class="card-content">
+                    <div class="icon-box" style="background: #fff8e1; color: #fbc02d;">
+                        <i class="fas fa-images"></i>
+                    </div>
+                    <div class="text-content">
+                        <span class="card-title">Products (Catalog)</span>
+                        <span class="card-desc">Manage Website Photos</span>
+                    </div>
+                </div>
+                <i class="fas fa-chevron-right arrow"></i>
+            </a>
+
+            <a href="/admin/expenses" class="module-card">
+                <div class="card-content">
+                    <div class="icon-box" style="background: #f3e5f5; color: #7b1fa2;">
+                        <i class="fas fa-receipt"></i>
+                    </div>
+                    <div class="text-content">
+                        <span class="card-title">Expenses</span>
+                        <span class="card-desc">Track Business Expenses</span>
+                    </div>
+                </div>
+                <i class="fas fa-chevron-right arrow"></i>
+            </a>
+
+            <a href="/admin/users" class="module-card">
+                <div class="card-content">
+                    <div class="icon-box" style="background: #e0f2f1; color: #00796b;">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <div class="text-content">
+                        <span class="card-title">User Management</span>
+                        <span class="card-desc">Staff & Permissions</span>
+                    </div>
+                </div>
+                <i class="fas fa-chevron-right arrow"></i>
+            </a>
+
+            <a href="/admin/settings" class="module-card">
+                <div class="card-content">
+                    <div class="icon-box" style="background: #fce4ec; color: #c2185b;">
+                        <i class="fas fa-cog"></i>
+                    </div>
+                    <div class="text-content">
+                        <span class="card-title">Settings</span>
+                        <span class="card-desc">System Configuration</span>
+                    </div>
+                </div>
+                <i class="fas fa-chevron-right arrow"></i>
+            </a>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

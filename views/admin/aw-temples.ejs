@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marble Temple Collection - Arihant</title>
+    <link rel="icon" type="image/png" href="IMG_1546.PNG">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/admin/aw-temples.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <a href="dashboard.html"><img src="IMG_1546.PNG" alt="Logo" class="sidebar-logo"></a>
+        <a href="dashboard.html" class="menu-item active"><i class="fas fa-th-large"></i></a>
+        <a href="notifications.html" class="menu-item"><i class="fas fa-bell"></i></a>
+        <a href="users.html" class="menu-item"><i class="fas fa-user-friends"></i></a>
+        <div class="menu-bottom"><a href="settings.html" class="menu-item"><i class="fas fa-cog"></i></a></div>
+    </aside>
+
+    <main class="main-content">
+        <div class="header-section">
+            <div class="header-left">
+                <a href="/admin/arihant-world" class="back-btn"><i class="fas fa-arrow-left"></i> Back</a>
+                <div class="header-text">
+                    <h1>
+                        <% if(currentTab === 'temples') { %>Marble Temples
+                        <% } else if(currentTab === 'idols') { %>Divine Idols
+                        <% } else if(currentTab === 'renders') { %>3D Renders
+                        <% } else if(currentTab === 'homedecor') { %>Home Decor
+                        <% } else if(currentTab === 'modernarts') { %>Modern Arts
+                        <% } else if(currentTab === 'wallarts') { %>Wall Arts
+                        <% } else { %>Products<% } %>
+                    </h1>
+                    <p>Presentation Catalog</p>
+                </div>
+            </div>
+            
+            <div class="header-right">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" onkeyup="searchFilter()" placeholder="Search (e.g. 6ft, Dome)..." value="<%= searchQuery %>">
+                </div>
+                <div class="shortlist-counter">
+                    <i class="fas fa-heart"></i>
+                    <span>Shortlisted: <b id="count"><%= products.filter(p => p.isFavorite).length %></b></span>
+                </div>
+                <button class="add-new-btn" onclick="window.location.href='/admin/arihant-world/add?category=<%= currentTab %>'">
+                    <i class="fas fa-plus"></i> Add Design
+                </button>
+            </div>
+        </div>
+
+        <div class="filter-bar">
+            <button class="filter-btn active" onclick="filterProducts('all', this)">All Collection</button>
+            <button class="filter-btn" onclick="filterProducts('signature', this)">Signature Series</button>
+            <button class="filter-btn" onclick="filterProducts('artisan', this)">Artisan Series</button>
+            <button class="filter-btn" onclick="filterProducts('compact', this)">Compact Series</button>
+            <button class="filter-btn" onclick="filterProducts('poojaroom', this)">Pooja Room</button>
+        </div>
+
+        <div class="gallery-grid">
+            <% if(products.length === 0) { %>
+                <div style="grid-column: 1/-1; text-align: center; padding: 60px 20px; color: #999;">
+                    <i class="fas fa-box-open" style="font-size: 64px; margin-bottom: 20px; opacity: 0.5;"></i>
+                    <h3>No products found</h3>
+                    <p><%= searchQuery ? 'Try a different search' : 'Add products to get started' %></p>
+                </div>
+            <% } else { %>
+                <% products.forEach(function(product) { 
+                    // Determine series class based on subcategory
+                    let seriesClass = 'makrana';
+                    let badgeClass = 'premium';
+                    let badgeText = 'Signature Series';
+                    
+                    if(product.subcategory) {
+                        const subLower = product.subcategory.toLowerCase();
+                        if(subLower.includes('signature')) {
+                            seriesClass = 'signature';
+                            badgeClass = 'premium';
+                            badgeText = 'Signature Series';
+                        } else if(subLower.includes('artisan') || subLower.includes('gold')) {
+                            seriesClass = 'artisan';
+                            badgeClass = 'gold';
+                            badgeText = 'Artisan Series';
+                        } else if(subLower.includes('compact')) {
+                            seriesClass = 'compact';
+                            badgeClass = 'inlay';
+                            badgeText = 'Compact Series';
+                        } else if(subLower.includes('pooja')) {
+                            seriesClass = 'poojaroom';
+                            badgeClass = 'premium';
+                            badgeText = 'Pooja Room';
+                        }
+                    }
+                    
+                    // Get primary image
+                    let imageUrl = '/images/placeholder.png';
+                    if(product.images && product.images.length > 0) {
+                        const primaryImg = product.images.find(i => i.isPrimary);
+                        imageUrl = primaryImg ? primaryImg.url : product.images[0].url;
+                    }
+                    
+                    // Build specs string
+                    let specs = [];
+                    if(product.dimensions && product.dimensions.height) {
+                        specs.push(product.dimensions.height + 'ft x ' + product.dimensions.width + 'ft');
+                    }
+                    if(product.material) {
+                        specs.push(product.material);
+                    }
+                    if(product.sku) {
+                        specs.push('SKU: ' + product.sku);
+                    }
+                    const specsText = specs.join(' | ');
+                %>
+                
+                <div class="product-card <%= seriesClass %>" onclick="window.location.href='/admin/arihant-world/view/<%= product._id %>'">
+                    <div class="img-container">
+                        <img src="<%= imageUrl %>" alt="<%= product.name %>">
+                        <span class="badge <%= badgeClass %>"><%= badgeText %></span>
+                        <button class="edit-icon" onclick="event.stopPropagation(); window.location.href='/admin/arihant-world/edit/<%= product._id %>'" title="Edit">
+                            <i class="fas fa-pen"></i>
+                        </button>
+                        <button class="like-btn <%= product.isFavorite ? 'active' : '' %>" onclick="toggleLike(this, event, '<%= product._id %>')">
+                            <i class="<%= product.isFavorite ? 'fas' : 'far' %> fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="card-details">
+                        <div class="title-row">
+                            <h3><%= product.name %></h3>
+                            <span class="price">View <i class="fas fa-arrow-right"></i></span>
+                        </div>
+                        <p class="specs"><%= specsText || 'No specifications' %></p>
+                    </div>
+                </div>
+                
+                <% }); %>
+            <% } %>
+        </div>
+    </main>
+
+    <script>
+        function filterTemples(category, btnElement) {
+            let buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            btnElement.classList.add('active');
+
+            let cards = document.querySelectorAll('.product-card');
+            cards.forEach(card => {
+                if (category === 'all') {
+                    card.style.display = 'flex';
+                } else {
+                    if (card.classList.contains(category)) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                }
+            });
+        }
+
+        function searchFilter() {
+            let input = document.getElementById('searchInput').value.toLowerCase();
+            let cards = document.querySelectorAll('.product-card');
+            cards.forEach(card => {
+                let title = card.querySelector('h3').innerText.toLowerCase();
+                let specs = card.querySelector('.specs').innerText.toLowerCase();
+                if (title.includes(input) || specs.includes(input)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        let shortlistCount = 0;
+        function toggleLike(btn, event) {
+            event.stopPropagation();
+            const icon = btn.querySelector('i');
+            if (icon.classList.contains('far')) {
+                icon.classList.remove('far'); icon.classList.add('fas');
+                icon.style.color = 'red'; shortlistCount++;
+            } else {
+                icon.classList.remove('fas'); icon.classList.add('far');
+                icon.style.color = '#555'; shortlistCount--;
+            }
+            document.getElementById('count').innerText = shortlistCount;
+        }
+    </script>
+</body>
+</html>

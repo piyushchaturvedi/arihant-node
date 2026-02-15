@@ -1,0 +1,191 @@
+:root {
+    --brand-gold: #D4AF37;
+    --brand-gold-light: #fff5d7;
+    --bg-body: #f0f2f5;
+    --text-main: #333;
+    --input-bg: #f9f9f9;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Manrope', sans-serif;
+    background-color: var(--bg-body);
+    height: 100vh;
+    display: flex;
+    overflow: hidden;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 80px; background: #fff;
+    display: flex; flex-direction: column; align-items: center;
+    padding-top: 30px; border-right: 1px solid #ddd; flex-shrink: 0;
+}
+.sidebar-logo { width: 45px; height: 45px; border-radius: 50%; border: 2px solid var(--brand-gold); margin-bottom: 40px; }
+.menu-item { width: 45px; height: 45px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #999; font-size: 20px; margin-bottom: 15px; text-decoration: none; transition: 0.3s; }
+.menu-item:hover, .menu-item.active { background: #fff5d7; color: var(--brand-gold); }
+.menu-bottom { margin-top: auto; padding-bottom: 20px; }
+
+/* Main Content */
+.main-content { 
+    flex: 1; 
+    padding: 20px; 
+    overflow-y: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Center Wrapper */
+.center-wrapper {
+    width: 100%;
+    max-width: 550px;
+    position: relative;
+    margin: 20px 0; 
+}
+
+/* --- FORM CARD --- */
+.form-card {
+    background: #fff;
+    width: 100%;
+    padding: 30px 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+    position: relative;
+    animation: zoomIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes zoomIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+
+/* --- NEW CLOSE BUTTON STYLE --- */
+.close-icon-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: transparent;
+    border: none;
+    font-size: 18px;
+    color: #999;
+    cursor: pointer;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    transition: 0.3s;
+}
+.close-icon-btn:hover {
+    background: #f0f0f0;
+    color: #333;
+    transform: rotate(90deg);
+}
+
+/* Header */
+.form-header { 
+    text-align: center; 
+    margin-bottom: 25px;
+    border-bottom: 1px dashed #eee;
+    padding-bottom: 20px;
+    margin-top: 10px;
+}
+.icon-badge {
+    width: 50px; height: 50px; 
+    background: #fffbf0; color: var(--brand-gold);
+    border-radius: 50%; 
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; margin: 0 auto 10px;
+}
+.form-header h1 { font-size: 22px; font-weight: 800; color: #333; margin-bottom: 4px; }
+.form-header p { font-size: 13px; color: #888; }
+
+/* Grid */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-group.full-width { grid-column: span 2; }
+
+label { font-size: 11px; font-weight: 700; color: #666; text-transform: uppercase; letter-spacing: 0.5px; }
+.center-label { text-align: center; color: var(--brand-gold); }
+
+/* Input Styling */
+.input-wrapper { position: relative; }
+.input-icon { position: absolute; left: 12px; top: 12px; color: #aaa; font-size: 14px; }
+
+.input-field {
+    width: 100%;
+    padding: 10px 10px 10px 35px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-family: 'Manrope'; font-size: 13px; font-weight: 600;
+    outline: none; background: var(--input-bg);
+    transition: 0.3s; color: #333;
+}
+.input-field:focus { background: #fff; border-color: var(--brand-gold); box-shadow: 0 4px 10px rgba(0,0,0,0.03); }
+.input-field:focus + .input-icon { color: var(--brand-gold); }
+
+/* Amount */
+.large-input { 
+    font-size: 24px; font-weight: 800; color: #333; 
+    padding-left: 25px; text-align: center; 
+    height: 50px; background: #fffbf0;
+}
+.currency-symbol { position: absolute; left: 35%; top: 10px; font-size: 20px; color: #333; opacity: 0.5; }
+
+/* Compact Upload */
+.upload-zone.compact {
+    border: 1px dashed #ccc;
+    border-radius: 8px;
+    padding: 10px;
+    display: flex; justify-content: center; align-items: center; gap: 10px;
+    cursor: pointer; background: #fafafa; transition: 0.3s;
+    position: relative;
+}
+.upload-zone.compact:hover { border-color: var(--brand-gold); background: #fffbf0; }
+.upload-zone i { color: #888; font-size: 16px; }
+.upload-zone span { font-size: 12px; color: #555; font-weight: 600; }
+.file-input { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+
+/* Save Button */
+.form-actions { margin-top: 20px; }
+.btn-save {
+    background: #000; color: #fff;
+    border: none; padding: 12px; width: 100%;
+    border-radius: 8px; font-weight: 700; cursor: pointer; transition: 0.3s;
+    font-size: 14px;
+}
+.btn-save:hover { background: var(--brand-gold); transform: translateY(-2px); }
+
+/* Transaction Switch (For Ledger Page) */
+.transaction-switch { display: flex; gap: 15px; margin-top: 5px; }
+.radio-box { flex: 1; cursor: pointer; position: relative; }
+.radio-box input { display: none; }
+.box-content { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 15px; border: 1px solid #ddd; border-radius: 12px; background: #f9f9f9; transition: 0.3s; height: 100%; gap: 8px; }
+.box-content i { font-size: 20px; }
+.box-content span { font-size: 13px; font-weight: 600; }
+.radio-box.green input:checked + .box-content { background: #e8f5e9; border-color: #2e7d32; color: #2e7d32; box-shadow: 0 4px 10px rgba(46, 125, 50, 0.1); }
+.radio-box.red input:checked + .box-content { background: #ffebee; border-color: #c62828; color: #c62828; box-shadow: 0 4px 10px rgba(198, 40, 40, 0.1); }
+
+/* Mobile */
+.bottom-nav { display: none; }
+
+@media (max-width: 768px) {
+    .sidebar { display: none; }
+    body { flex-direction: column; overflow-y: auto; }
+    .main-content { padding: 15px; padding-bottom: 90px; align-items: flex-start; }
+    
+    .center-wrapper { max-width: 100%; margin-top: 20px; }
+    .form-card { padding: 25px; }
+    .form-grid { grid-template-columns: 1fr; }
+    .form-group.full-width { grid-column: span 1; }
+    .currency-symbol { left: 25%; }
+    .transaction-switch { gap: 10px; }
+    .box-content { padding: 12px; }
+
+    .bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; height: 60px; background: #fff; display: flex; justify-content: space-around; align-items: center; box-shadow: 0 -2px 10px rgba(0,0,0,0.05); z-index: 999; }
+    .nav-item { color: #999; font-size: 20px; }
+    .nav-item.active { color: var(--brand-gold); }
+}
+
+/* Add to create-expense.css */
+.currency-symbol.small {
+    left: 15px; top: 13px; font-size: 16px; opacity: 0.7;
+}

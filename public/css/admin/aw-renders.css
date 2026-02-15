@@ -1,0 +1,142 @@
+:root {
+    --bg-dark: #0f1014;
+    --card-dark: #1e2025;
+    --text-white: #ffffff;
+    --brand-accent: #D4AF37;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Manrope', sans-serif;
+    background-color: var(--bg-dark); color: var(--text-white);
+    height: 100vh; display: flex;
+    overflow: hidden;
+}
+
+/* Sidebar & Basic Layout */
+.sidebar { 
+    width: 80px; height: 100vh; 
+    background: #18191d; border-right: 1px solid #2a2c33; 
+    display: flex; flex-direction: column; align-items: center; 
+    padding-top: 30px; flex-shrink: 0; z-index: 10; 
+}
+.sidebar-logo { width: 45px; height: 45px; border-radius: 50%; border: 2px solid var(--brand-accent); margin-bottom: 50px; object-fit: cover; }
+.menu-item { width: 45px; height: 45px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #666; font-size: 20px; margin-bottom: 20px; text-decoration: none; transition: 0.3s; }
+.menu-item:hover, .menu-item.active { background: #2a2c33; color: var(--brand-accent); }
+.menu-bottom { margin-top: auto; padding-bottom: 30px; }
+
+.main-content { 
+    flex: 1; 
+    padding: 30px 40px; 
+    overflow-y: auto; 
+    width: 100%;
+}
+
+/* Header */
+.header-section { 
+    display: flex; justify-content: space-between; align-items: center; 
+    margin-bottom: 30px; border-bottom: 1px solid #2a2c33; 
+    padding-bottom: 20px; flex-wrap: wrap; gap: 20px;
+}
+.header-text h1 { font-size: 28px; margin-bottom: 5px; }
+.back-btn { color: #888; text-decoration: none; display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.back-btn:hover { color: var(--brand-accent); }
+.add-new-btn { background: var(--brand-accent); color: #000; border: none; padding: 10px 20px; border-radius: 8px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+
+/* Filters */
+.filter-bar { display: flex; gap: 15px; margin-bottom: 30px; overflow-x: auto; padding-bottom: 5px; }
+.filter-btn { background: transparent; color: #888; border: 1px solid #333; padding: 8px 20px; border-radius: 20px; cursor: pointer; transition: 0.3s; white-space: nowrap; }
+.filter-btn:hover, .filter-btn.active { background: #fff; color: #000; border-color: #fff; }
+
+/* Grid */
+.render-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); 
+    gap: 30px; 
+    padding-bottom: 50px;
+}
+.render-card { background: var(--card-dark); border-radius: 12px; overflow: hidden; cursor: pointer; border: 1px solid #2a2c33; transition: 0.3s; }
+.render-card:hover { transform: translateY(-5px); border-color: #555; }
+
+.preview-box { width: 100%; aspect-ratio: 16/9; position: relative; overflow: hidden; }
+.preview-box img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; opacity: 0.8; }
+.render-card:hover .preview-box img { opacity: 1; transform: scale(1.05); }
+
+.play-overlay { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 50px; height: 50px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(5px); transition: 0.3s; }
+.render-card:hover .play-overlay { background: var(--brand-accent); color: #000; }
+.badge { position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.7); padding: 4px 8px; font-size: 10px; border-radius: 4px; text-transform: uppercase; }
+
+.info-box { padding: 15px; display: flex; justify-content: space-between; align-items: center; }
+.info-box h3 { font-size: 16px; color: #fff; margin: 0; }
+.actions button { background: #333; border: none; width: 30px; height: 30px; border-radius: 50%; color: #fff; margin-left: 5px; cursor: pointer; transition: 0.2s; }
+.actions button:hover { background: var(--brand-accent); color: #000; }
+
+/* --- MODAL (Cinema View) --- */
+.modal-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.9); z-index: 1000;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; visibility: hidden; transition: 0.3s;
+    backdrop-filter: blur(8px);
+}
+.modal-overlay.active { opacity: 1; visibility: visible; }
+
+.modal-content {
+    width: 90%; max-width: 1100px;
+    background: transparent;
+    position: relative; display: flex; flex-direction: column; gap: 15px;
+}
+
+.modal-media {
+    width: 100%; max-height: 80vh; border-radius: 12px;
+    box-shadow: 0 0 50px rgba(0,0,0,0.8);
+    object-fit: contain; background: #000;
+}
+
+.modal-info { display: flex; justify-content: space-between; align-items: center; color: #fff; padding: 0 10px; flex-wrap: wrap; gap: 10px; }
+.modal-info h2 { font-size: 18px; margin: 0; }
+
+.download-btn { background: #333; color: #fff; border: 1px solid #555; padding: 8px 15px; border-radius: 6px; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.download-btn:hover { background: var(--brand-accent); color: #000; border-color: var(--brand-accent); }
+
+.close-btn {
+    position: absolute; top: -40px; right: 0;
+    background: transparent; color: #fff; border: none; font-size: 24px; cursor: pointer;
+}
+.close-btn:hover { color: var(--brand-accent); }
+
+/* --- RESPONSIVE MEDIA QUERIES --- */
+
+@media (max-width: 1024px) {
+    .header-section { align-items: flex-start; }
+}
+
+@media (max-width: 768px) {
+    body { flex-direction: column; }
+
+    /* Bottom Navigation Bar */
+    .sidebar {
+        flex-direction: row; width: 100%; height: 70px;
+        position: fixed; bottom: 0; left: 0;
+        padding: 0 20px; justify-content: space-between;
+        border-right: none; border-top: 1px solid #2a2c33;
+        background: #18191d; box-shadow: 0 -5px 20px rgba(0,0,0,0.5);
+    }
+    .sidebar-logo { display: none; }
+    .menu-item { margin-bottom: 0; width: 45px; height: 45px; background: transparent; }
+    .menu-item.active { background: #2a2c33; }
+    .menu-bottom { margin-top: 0; padding-bottom: 0; display: flex; align-items: center; }
+
+    .main-content { padding: 20px; padding-bottom: 90px; width: 100%; }
+
+    .render-grid { grid-template-columns: 1fr; }
+    
+    .header-section { flex-direction: column; align-items: stretch; gap: 15px; }
+    .add-new-btn { width: 100%; justify-content: center; }
+    
+    /* Modal Mobile Adjustments */
+    .close-btn { top: -35px; right: 10px; }
+    .modal-info { flex-direction: column; align-items: flex-start; }
+    .download-btn { width: 100%; justify-content: center; }
+}

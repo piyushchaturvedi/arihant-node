@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Product - Arihant World</title>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/admin/dashboard.css">
+    <style>
+        .form-container{max-width:900px;margin:0 auto;background:white;padding:30px;border-radius:8px;}
+        .form-row{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+        .form-group{margin-bottom:20px;}
+        .form-group label{display:block;margin-bottom:8px;font-weight:600;color:#555;}
+        .form-group input,.form-group textarea,.form-group select{width:100%;padding:12px;border:1px solid #ddd;border-radius:6px;font-family:'Manrope',sans-serif;}
+        .form-group textarea{min-height:100px;resize:vertical;}
+        .btn-primary{background:#2196F3;color:white;padding:12px 30px;border:none;border-radius:6px;cursor:pointer;font-weight:600;}
+        .btn-secondary{background:#999;color:white;padding:12px 30px;border:none;border-radius:6px;cursor:pointer;font-weight:600;margin-left:10px;}
+        .image-upload{border:2px dashed #ddd;padding:30px;text-align:center;border-radius:8px;cursor:pointer;transition:all 0.3s;}
+        .image-upload:hover{border-color:#2196F3;background:#f5f9ff;}
+        .image-upload input{display:none;}
+        .preview-images{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px;margin-top:15px;}
+        .preview-img{width:100%;height:100px;object-fit:cover;border-radius:6px;}
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <a href="/admin/dashboard"><img src="/images/IMG_1546.PNG" alt="Logo" class="sidebar-logo"></a>
+        <a href="/admin/dashboard" class="menu-item"><i class="fas fa-th-large"></i></a>
+        <a href="/admin/arihant-world" class="menu-item active"><i class="fas fa-store"></i></a>
+        <div class="menu-bottom"><a href="/admin/logout" class="menu-item"><i class="fas fa-sign-out-alt"></i></a></div>
+    </aside>
+
+    <main class="main-content">
+        <h1><i class="fas fa-plus"></i> Add New Product</h1>
+        <p style="color:#666;margin-bottom:30px;">Add a new item to Arihant World catalog</p>
+
+        <% if(typeof error !== 'undefined' && error) { %>
+            <div style="padding:12px;background:#f8d7da;color:#721c24;border-radius:6px;margin-bottom:20px;"><%= error %></div>
+        <% } %>
+
+        <div class="form-container">
+            <form method="POST" action="/admin/arihant-world/add" enctype="multipart/form-data">
+                
+                <div class="form-group">
+                    <label>Product Name *</label>
+                    <input type="text" name="name" required placeholder="Enter product name">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Category *</label>
+                        <select name="category" required>
+                            <option value="temples" <%= category==='temples' ? 'selected' : '' %>>Temples</option>
+                            <option value="idols" <%= category==='idols' ? 'selected' : '' %>>Idols</option>
+                            <option value="renders" <%= category==='renders' ? 'selected' : '' %>>3D Renders</option>
+                            <option value="homedecor" <%= category==='homedecor' ? 'selected' : '' %>>Home Decor</option>
+                            <option value="modernarts" <%= category==='modernarts' ? 'selected' : '' %>>Modern Arts</option>
+                            <option value="wallarts" <%= category==='wallarts' ? 'selected' : '' %>>Wall Arts</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Subcategory</label>
+                        <input type="text" name="subcategory" placeholder="e.g., Traditional, Modern">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea name="description" placeholder="Detailed description of the product"></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Price (₹)</label>
+                        <input type="number" name="price" min="0" step="0.01" placeholder="0">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Material</label>
+                        <input type="text" name="material" placeholder="e.g., Marble, Wood, Stone">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Height (ft)</label>
+                        <input type="number" name="height" step="0.1" placeholder="0">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Width (ft)</label>
+                        <input type="number" name="width" step="0.1" placeholder="0">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Tags (comma separated)</label>
+                    <input type="text" name="tags" placeholder="luxury, traditional, handcrafted">
+                </div>
+
+                <div class="form-group">
+                    <label>Images (Multiple allowed)</label>
+                    <div class="image-upload" onclick="document.getElementById('images').click()">
+                        <i class="fas fa-cloud-upload-alt" style="font-size:48px;color:#ddd;"></i>
+                        <p style="margin:10px 0 0 0;color:#999;">Click to upload images</p>
+                        <input type="file" id="images" name="images" multiple accept="image/*" onchange="previewImages(this)">
+                    </div>
+                    <div id="preview" class="preview-images"></div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Status</label>
+                        <select name="status">
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                            <option value="draft">Draft</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label style="display:flex;align-items:center;gap:10px;cursor:pointer;">
+                            <input type="checkbox" name="featured" style="width:auto;">
+                            Mark as Featured
+                        </label>
+                    </div>
+                </div>
+
+                <div style="margin-top:30px;text-align:center;">
+                    <button type="submit" class="btn-primary"><i class="fas fa-save"></i> Save Product</button>
+                    <button type="button" class="btn-secondary" onclick="history.back()"><i class="fas fa-times"></i> Cancel</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script>
+        function previewImages(input){
+            const preview=document.getElementById('preview');
+            preview.innerHTML='';
+            if(input.files){
+                Array.from(input.files).forEach(file=>{
+                    const reader=new FileReader();
+                    reader.onload=function(e){
+                        const img=document.createElement('img');
+                        img.src=e.target.result;
+                        img.className='preview-img';
+                        preview.appendChild(img);
+                    };
+                    reader.readAsDataURL(file);
+                });
+            }
+        }
+    </script>
+</body>
+</html>

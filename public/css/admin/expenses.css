@@ -1,0 +1,115 @@
+:root {
+    --brand-gold: #D4AF37;
+    --bg-body: #f8f9fa;
+    --text-main: #333;
+    --border: #e0e0e0;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Manrope', sans-serif;
+    background-color: var(--bg-body);
+    height: 100vh;
+    display: flex;
+    overflow: hidden;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 80px; background: #fff;
+    display: flex; flex-direction: column; align-items: center;
+    padding-top: 30px; border-right: 1px solid #ddd; flex-shrink: 0;
+}
+.sidebar-logo { width: 45px; height: 45px; border-radius: 50%; border: 2px solid var(--brand-gold); margin-bottom: 40px; }
+.menu-item { width: 45px; height: 45px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #999; font-size: 20px; margin-bottom: 15px; text-decoration: none; transition: 0.3s; }
+.menu-item:hover, .menu-item.active { background: #fff5d7; color: var(--brand-gold); }
+.menu-bottom { margin-top: auto; padding-bottom: 20px; }
+
+/* Main Content */
+.main-content { flex: 1; padding: 30px; overflow-y: auto; }
+
+/* Header */
+.page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+.back-link { text-decoration: none; color: #777; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 5px; margin-bottom: 5px; }
+.header-left h1 { font-size: 26px; font-weight: 800; color: #333; }
+
+.btn-primary {
+    background: #d32f2f; /* Red for Expenses */
+    color: #fff; border: none; padding: 10px 20px;
+    border-radius: 30px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: 0.3s;
+}
+.btn-primary:hover { background: #b71c1c; }
+
+/* Stats Cards */
+.stats-grid { display: flex; gap: 20px; margin-bottom: 30px; overflow-x: auto; padding-bottom: 5px; }
+.stat-card {
+    flex: 1; min-width: 200px;
+    background: #fff; padding: 20px; border-radius: 16px;
+    display: flex; align-items: center; gap: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+}
+.stat-icon { width: 45px; height: 45px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+
+/* Colors */
+.stat-icon.red { background: #ffebee; color: #c62828; }
+.stat-icon.orange { background: #fff3e0; color: #ef6c00; }
+.stat-icon.blue { background: #e3f2fd; color: #1565c0; }
+.stat-icon.purple { background: #f3e5f5; color: #8e24aa; } /* Added for Other */
+
+.stat-info { display: flex; flex-direction: column; }
+.stat-label { font-size: 12px; color: #777; }
+.stat-value { font-size: 20px; font-weight: 800; color: #333; margin-top: 2px; }
+
+/* Toolbar */
+.toolbar { display: flex; justify-content: space-between; gap: 15px; margin-bottom: 20px; flex-wrap: wrap; }
+.search-box {
+    background: #fff; border: 1px solid #ddd; border-radius: 10px;
+    padding: 10px 15px; display: flex; align-items: center; gap: 10px; width: 300px;
+}
+.search-box input { border: none; outline: none; width: 100%; font-family: 'Manrope'; }
+.filter-group { display: flex; gap: 10px; }
+.filter-select, .date-picker { padding: 10px; border: 1px solid #ddd; border-radius: 10px; background: #fff; outline: none; font-family: 'Manrope'; cursor: pointer; color: #555; }
+
+/* Table */
+.table-container { background: #fff; border-radius: 16px; box-shadow: 0 5px 20px rgba(0,0,0,0.03); overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; min-width: 700px; }
+th { text-align: left; padding: 15px 20px; font-size: 12px; color: #888; text-transform: uppercase; border-bottom: 1px solid #eee; }
+td { padding: 15px 20px; border-bottom: 1px solid #f9f9f9; font-size: 14px; color: #333; vertical-align: middle; }
+
+.date-cell { font-weight: 600; color: #555; font-size: 13px; }
+.amount { font-weight: 700; color: #d32f2f; }
+
+.cat-badge { padding: 5px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; gap: 5px; }
+.cat-badge.orange { background: #fff3e0; color: #ef6c00; }
+.cat-badge.blue { background: #e3f2fd; color: #1976d2; }
+.cat-badge.green { background: #e8f5e9; color: #2e7d32; }
+.cat-badge.red { background: #ffebee; color: #c62828; }
+.cat-badge.purple { background: #f3e5f5; color: #8e24aa; } /* Added for Other */
+
+.icon-btn { width: 30px; height: 30px; border-radius: 50%; border: 1px solid #eee; background: #fff; color: #777; cursor: pointer; transition: 0.2s; }
+.icon-btn:hover { background: #f0f0f0; color: #000; }
+
+/* Mobile */
+.bottom-nav { display: none; }
+
+@media (max-width: 768px) {
+    .sidebar { display: none; }
+    .main-content { padding: 20px; padding-bottom: 90px; }
+    
+    .stats-grid { flex-direction: column; }
+    .stat-card { width: 100%; }
+
+    .toolbar { flex-direction: column; }
+    .search-box { width: 100%; }
+    .filter-group { width: 100%; justify-content: space-between; }
+    .filter-select, .date-picker { flex: 1; }
+
+    .bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; height: 60px; background: #fff; display: flex; justify-content: space-around; align-items: center; box-shadow: 0 -2px 10px rgba(0,0,0,0.05); z-index: 999; }
+    .nav-item { color: #999; font-size: 20px; }
+    .nav-item.active { color: var(--brand-gold); }
+}
+/* Add this inside expenses.css */
+
+.stat-icon.teal { background: #e0f2f1; color: #00695c; }
+.cat-badge.teal { background: #e0f2f1; color: #00695c; }

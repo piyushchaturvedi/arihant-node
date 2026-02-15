@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arihant Admin Portal</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="/css/admin/login.css">
+</head>
+<body>
+
+    <div class="login-wrap">
+        
+        <div class="brand-side">
+            <div class="pattern-overlay"></div>
+            
+            <div class="animation-container">
+                <img src="/images/IMG_1546.PNG" alt="Arihant Icon" class="anim-img img-1">
+                <img src="/images/logo.png" alt="Arihant Text" class="anim-img img-2">
+            </div>
+        </div>
+
+        <div class="form-side">
+            
+            <div class="welcome-header">
+                <h3>Admin Portal</h3>
+                <p>Welcome back, please login to continue.</p>
+            </div>
+
+            <% if (error) { %>
+            <div class="alert alert-danger">
+                <i class="fas fa-exclamation-circle"></i>
+                <%= error %>
+            </div>
+            <% } %>
+
+            <div class="security-note">
+                <i class="fas fa-lock"></i>
+                <div class="security-note-content">
+                    <h5>Secure Access</h5>
+                    <p>Enter your User ID and Passcode. This session is encrypted.</p>
+                </div>
+            </div>
+
+            <form method="POST" action="/admin/login">
+                
+                <div class="input-wrapper">
+                    <input type="text" name="email" class="modern-input" required>
+                    <span class="input-label">User ID / Email</span>
+                </div>
+
+                <div class="input-wrapper">
+                    <input type="password" name="password" class="modern-input" required>
+                    <span class="input-label">Passcode</span>
+                </div>
+
+                <button type="submit" class="btn-black">Login to Dashboard</button>
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
